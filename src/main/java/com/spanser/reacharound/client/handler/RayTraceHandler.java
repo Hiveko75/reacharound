@@ -61,7 +61,7 @@ public class RayTraceHandler {
     /** Pitch (degrees, positive = down) of {@link #aimDirection(Entity)}. */
     public static float aimXRot(Entity player) {
         Vec3 dir = aimDirection(player);
-        return (float) -Math.toDegrees(Math.asin(Mth.clamp(dir.y, -1.0, 1.0)));
+        return (float) -Math.toDegrees(Math.asin(Math.clamp(dir.y, -1.0, 1.0)));
     }
 
     /** Yaw (degrees, Minecraft convention) of {@link #aimDirection(Entity)}. */

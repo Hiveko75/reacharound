@@ -3,7 +3,6 @@ package com.spanser.reacharound.client.gui;
 import com.spanser.reacharound.client.feature.PlacementFeature;
 import com.spanser.reacharound.client.handler.RayTraceHandler;
 import com.spanser.reacharound.config.ReacharoundConfig;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
@@ -16,12 +15,12 @@ public class Hud {
         this.config = config;
     }
 
-    public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         if (!config.render2d || client.gui.screen() != null || !PlacementFeature.canReachAround(client)) {
             return;
         }
 
-        float tickDelta = deltaTracker.getGameTimeDeltaPartialTick(false);
+        float tickDelta = graphics.deltaTracker().getGameTimeDeltaPartialTick(false);
 
         graphics.pose().pushMatrix();
         graphics.pose().translate(
